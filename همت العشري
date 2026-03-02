@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سبحة همت العشري 🌙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family: 'Amiri', serif;
+    background: url('https://images.unsplash.com/photo-1602345023241-776bd0f85f2f?auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+    background-size: cover;
+    text-align:center;
+    color:white;
+}
+
+.container{
+    max-width:450px;
+    margin:40px auto;
+    background:rgba(0,0,0,0.5);
+    padding:25px;
+    border-radius:25px;
+    box-shadow:0 0 35px rgba(0,0,0,0.5);
+}
+
+h1{
+    color:#ffd700;
+    margin-bottom:10px;
+    font-size:2em;
+}
+
+.zekr-box{
+    background:rgba(255,255,255,0.1);
+    padding:15px;
+    margin:15px 0;
+    border-radius:20px;
+}
+
+.count{
+    font-size:28px;
+    margin:8px 0;
+    color:#ffd700;
+}
+
+.progress{
+    height:6px;
+    background:#444;
+    border-radius:10px;
+    overflow:hidden;
+    margin:6px 0;
+}
+
+.bar{
+    height:100%;
+    width:0%;
+    background:#ffd700;
+}
+
+button{
+    padding:10px 18px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    margin:5px;
+    font-size:15px;
+}
+
+.add{background:#ffd700;color:black;}
+.reset{background:#c62828;color:white;}
+.share{background:#25D366;color:white;width:100%;margin-top:10px;font-size:16px;}
+
+.total{
+    margin-top:15px;
+    font-size:18px;
+}
+
+.footer{
+    margin-top:20px;
+    font-size:14px;
+    opacity:0.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>سبحة همت العشري 🌙</h1>
+<p>صدقة جارية 🤍</p>
+
+<div id="azkar"></div>
+
+<div class="total">
+المجموع الكلي: <span id="total">0</span>
+</div>
+
+<button class="share" onclick="shareApp()">مشاركة الأجر 🤲</button>
+
+<div class="footer">
+اللهم اغفر لها وارحمها واجعل الفردوس الأعلى دارها 🤍<br>
+📖 الفاتحة
+</div>
+
+</div>
+
+<script>
+const names = ["سبحان الله","الحمد لله","الله أكبر","أستغفر الله العظيم"];
+let counts = [0,0,0,0];
+const goal = 33;
+
+function load(){
+    if(localStorage.getItem("tasbeehCounts")){
+        counts = JSON.parse(localStorage.getItem("tasbeehCounts"));
+    }
+    render();
+}
+
+function save(){
+    localStorage.setItem("tasbeehCounts", JSON.stringify(counts));
+}
+
+function add(index){
+    counts[index]++;
+    
+    if(navigator.vibrate){ navigator.vibrate(40); }
+
+    if(counts[index] === goal){
+        alert("ما شاء الله 🤍 أكملت 33 مرة");
+    }
+
+    save();
+    render();
+}
+
+function resetZekr(index){
+    counts[index]=0;
+    save();
+    render();
+}
+
+function render(){
+    let container = document.getElementById("azkar");
+    container.innerHTML="";
+    
+    names.forEach((name,i)=>{
+        let percent = Math.min((counts[i]/goal)*100,100);
+        container.innerHTML += `
+        <div class="zekr-box">
+            <div style="font-size:18px">${name}</div>
+            <div class="count">${counts[i]}</div>
+            <div class="progress"><div class="bar" style="width:${percent}%"></div></div>
+            <button class="add" onclick="add(${i})">ذكر</button>
+            <button class="reset" onclick="resetZekr(${i})">إعادة</button>
+        </div>
+        `;
+    });
+
+    let total = counts.reduce((a,b)=>a+b,0);
+    document.getElementById("total").innerText = total;
+}
+
+function shareApp(){
+    if(navigator.share){
+        navigator.share({
+            title:"سبحة همت العشري 🌙",
+            text:"صدقة جارية 🤍 شارك لتؤجر",
+            url:window.location.href
+        });
+    }else{
+        prompt("انسخ الرابط وشاركه 🤍", window.location.href);
+    }
+}
+
+load();
+</script>
+
+</body>
+</html>
